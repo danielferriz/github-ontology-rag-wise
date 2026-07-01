@@ -1,0 +1,43 @@
+# first step parameters
+## LOGGING CONFIG
+# logging_level must be one of [ DEBUG, INFO, WARNING, ERROR, CRITICAL ]. 
+# Capital letters only. 
+# Default value: INFO
+logging_level: "INFO"
+# log_file must contain only alphanumerical values. 
+# Default value: newLog
+log_file: "databuilder"
+## OLLAMA
+ollama_host: "http://host.docker.internal:11434" # "http://ollama:11434"
+ollama_model: "qwen3:8b"
+# ontologies
+ttl_ontologies_dir: "/code/ontologies"
+ontologies_summary_xlsx: "/code/ontologies_summary.xlsx"
+## XLSX
+# prompt_xlsx: Local file with prompts
+prompt_xlsx: "prompts.xlsx"
+## Neo4j
+neo4j_uri: "neo4j://neo4j"
+neo4j_user: "neo4j"
+neo4j_pass: "superDuper"
+## Postgresql
+db_name: "postgres"
+db_user: "postgres"
+db_password: "postgres"
+db_host: "db"
+db_port: "5432"
+## Vector
+llm_embedding_vector_len: 768
+k_most_similar: 5
+unstructured_pdf_path: "/code/unstructured/pdf"
+unstructured_xlsx_file: "/code/unstructured/xlsx/preliminarManualMerge_5.xlsx"
+unstructured_xlsx_file_sinistres: "/code/unstructured/xlsx/new_sinistres.xlsx"
+## Camembert
+bert_original_model_name: "camembert-base"
+bert_input_corpus: "/corpus"
+bert_output_dir: "/code/output"
+bert_training:
+  num_train_epochs: 3
+  batch_size: 8
+  save_steps: 5000
+  mlm_probability: 0.15

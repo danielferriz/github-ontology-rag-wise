@@ -1,0 +1,55 @@
+services:
+  neo4j:
+    image: neo4j:5.26.0-community
+    container_name: testneo4j
+    ports:
+      - "8020:7474"
+      - "8021:7687"
+    environment:
+      NEO4J_AUTH: neo4j/superDuper
+      NEO4JLABS_PLUGINS: '["apoc", "n10s"]'
+    volumes:
+      - ./neo4j_test/neo4j/data:/data
+      - ./neo4j_test/neo4j/logs:/logs
+      - ./neo4j_test/neo4j/import:/var/lib/neo4j/import
+      - ./neo4j_test/neo4j/plugins:/plugins
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "8010:11434"  # Ollama API
+    volumes:
+      - ./ollama/root/.ollama:/root/.ollama
+    entrypoint: ["sh", "-c", "ollama serve & sleep 3 && ollama pull qwen3:8b"]
+
+  python310:
+    build:
+      context: .
+      dockerfile: Dockerfile_python
+    container_name: python
+    volumes:
+      - ./code:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - neo4j
+      - ollama
+  
+  db:
+    image: pgvector/pgvector:pg18-trixie  
+    container_name: pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: "postgres"
+    volumes:
+      - ./postgresql/pgdata:/var/lib/postgresql
+      - ./postgresql/scripts/init-vector.sql:/docker-entrypoint-initdb.d/init-vector.sql:ro
+    ports:
+      - "8030:5432"
+
+

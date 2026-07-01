@@ -1,0 +1,295 @@
+# baseURI: https://nobatek.com/fro
+# imports: https://w3id.org/bpo
+# prefix: fro
+
+@prefix : <https://nobatek.com/fro#> .
+@prefix bpo: <https://w3id.org/bpo#> .
+@prefix fro: <https://nobatek.com/fro#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://nobatek.com/fro>
+  rdf:type owl:Ontology ;
+  owl:imports <https://w3id.org/bpo> ;
+.
+fro:ACCESSIBLE
+  rdf:type fro:Usage ;
+  rdfs:comment "An accessible flat roof is intended for regular pedestrian use (terraces, balconies, communal areas). Finishing is made of tiles, wooden decking, or other walkable surfaces, and it requires enhanced insulation and waterproofing."@en ;
+  rdfs:comment "Un toit terrasse accessible est destiné à un usage piétonnier régulier (terrasses, balcons, espaces communs). La finition est faite de tuiles, de planches en bois ou d'autres surfaces praticables, et elle nécessite une isolation et une étanchéité renforcées."@fr ;
+  rdfs:label "accessible roof"@en ;
+  rdfs:label "toiture accessible"@fr ;
+.
+fro:BITUMEN_MEMBRANE
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Membranes often offered in roll form. They are welded, often in two layers, using a torch."@en ;
+  rdfs:comment "Membranes souvent proposées sous formes de rouleau. Elles sont soudées, souvent en deux couches, au moyen d’un chalumeau."@fr ;
+  rdfs:label "bitumen membrane"@en ;
+  rdfs:label "membrane bitumineuse"@fr ;
+.
+fro:COLD_BONDING
+  rdf:type fro:UpstandType ;
+  rdfs:label "cold bounding"@en ;
+  rdfs:label "collage à froid"@fr ;
+  rdfs:label "gluing"@en ;
+.
+fro:COLD_ROOF
+  rdf:type fro:ConstructionType ;
+  rdfs:comment "Dans le cas d'une toiture froide, l'isolant est placé sous le tablier de la structure, créant ainsi une lame d'air ventilée. (Isolation → Tablier)"@fr ;
+  rdfs:comment "For a cold roof, the insulation is located below the structural deck, creating a ventilated air gap. (Insulation → Deck) "@en ;
+  rdfs:label "cold roof"@en ;
+  rdfs:label "toiture froide"@fr ;
+.
+fro:COMBINED
+  rdf:type fro:Usage ;
+  rdfs:label "usage mixte"@fr ;
+  rdfs:label "usage multiple"@fr ;
+.
+fro:COMBINED_ROOF
+  rdf:type fro:ConstructionType ;
+  rdfs:label "combined usage"@en ;
+  rdfs:label "toiture à usage combinée"@fr ;
+.
+fro:CONCRETE_SLAB_ON_BLOCK
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "A type of heavy protection used for an accessible terrace roof, or one that can be used by light vehicles. Generally covered with a coating (tiles, resin). It is very heavy and requires a suitable supporting structure."@en ;
+  rdfs:comment "Type de protection lourde, utilisée pour une toiture terrasse accessible, ou circulable par des véhicules légers. Généralement recouverte d'un revêtement (carrelage, résine). D'un poids important, elle nécessite une structure porteuse adaptée."@fr ;
+  rdfs:label "concrete slab on block"@en ;
+  rdfs:label "terrasse béton sur plots"@fr ;
+.
+fro:ChimneyStack
+  rdf:type owl:Class ;
+  rdfs:comment """Also known as the ‘chimney outlet’ or ‘roof outlet’, the stub is made up of three elements:
+- The cladding, which envelops the flue and blends in with the rest of the house for a more aesthetically pleasing appearance.
+- The cap, which prevents rain or snow from entering the flue.
+- The baseplate, which ensures that the construction is watertight."""@en ;
+  rdfs:comment """Egalement appelée « sortie de cheminée » ou encore « sortie de toit« , la souche est constituée de trois éléments :
+- L’habillage qui enveloppe le conduit et s’accorde avec le reste de la maison pour un rendu plus esthétique.
+- Le chapeau, qui évite que la pluie ou la neige ne pénètrent dans le conduit.
+- L’embase qui garantit l’étanchéité de la construction."""@fr ;
+  rdfs:label "chimney outlet"@en ;
+  rdfs:label "chimney stack"@en ;
+  rdfs:label "roof outlet"@en ;
+  rdfs:label "sortie de cheminée"@fr ;
+  rdfs:label "sortie de toit"@fr ;
+  rdfs:label "souche de cheminée"@fr ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:ConstructionType
+  rdfs:comment "Type de construction de toiture terrasse. Décrit l'ordre et les spécificités des différentes couches composant une toiture-terrasse."@fr ;
+  rdfs:comment "Type of construction for the flat roof. Describes the order and specificities of the different layers assembly. Values should be warm within | cold | inverted | combined."@en ;
+  rdfs:subClassOf bpo:Attribute ;
+.
+fro:CriticalWaterPenetrationPoint
+  rdf:type owl:Class ;
+  rdfs:subClassOf owl:Thing ;
+.
+fro:EPDM_MEMBRANE
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Membrane synthétique. Installation à froid, sans apport de chaleur. Peu couteuse et d'une durée de vie longue (50 ans)"@fr ;
+  rdfs:comment "Synthetic membrane. Cold installation, without heat input. Inexpensive and long-lasting (50 years)"@en ;
+  rdfs:label "EPDM"@en ;
+  rdfs:label "EPDM"@fr ;
+.
+fro:Flashing
+  rdfs:label "flashing"@en ;
+  rdfs:label "solin"@fr ;
+  rdfs:subClassOf bpo:Component ;
+.
+fro:FlatRoof
+  rdfs:subClassOf bpo:Assembly ;
+.
+fro:GLUED_TILES
+  rdf:type fro:ProtectionType ;
+  rdfs:label "carrelage"@fr ;
+  rdfs:label "tiles"@en ;
+.
+fro:GRAVEL
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "A layer of gravel laid on top of the waterproofing, generally used for non-accessible flat roofs. Easy to install."@en ;
+  rdfs:comment "Couche de graviers déposée sur l’étanchéité, généralement utilisée pour les toitures terrasses non accessibles. Facile à mettre en oeuvre."@fr ;
+  rdfs:label "gravel"@en ;
+  rdfs:label "gravier"@fr ;
+.
+fro:GravelStopEdges
+  rdf:type owl:Class ;
+  rdfs:comment "En forme de cube, la grille pare gravier permet à l’eau de s’évacuer correctement d’un toit terrasse. La grille va bloquer les gravillons et les débris qui pourraient empêcher les eaux pluviales de s’évacuer."@fr ;
+  rdfs:comment "Shaped like a cube, the gravel trap allows water to drain properly from a roof terrace. The grid will block any gravel or debris that could prevent rainwater from draining away."@en ;
+  rdfs:label "gravel stop edges"@en ;
+  rdfs:label "grille pare-gravier"@fr ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:HEAT_WELDING
+  rdf:type fro:UpstandType ;
+  rdfs:label "soudure"@fr ;
+  rdfs:label "welding"@en ;
+.
+fro:INACCESSIBLE
+  rdf:type fro:Usage ;
+  rdfs:comment "An inaccessible flat roof is only meant to be accessed for maintenance. It is often made of a bare surface or covered with gravel or technical paving slabs."@en ;
+  rdfs:comment "Un toit terrasse inaccessible est uniquement destiné à être accessible pour l'entretien. Elle est souvent constituée d'une surface nue ou recouverte de gravier ou de dalles techniques."@fr ;
+  rdfs:label "inaccessible roof"@en ;
+  rdfs:label "toiture inaccessible"@fr ;
+.
+fro:INVERTED_ROOF
+  rdf:type fro:ConstructionType ;
+  rdfs:comment "L'isolation est placée au-dessus de la couche d'étanchéité, protégée par du gravier ou des dalles. L'étanchéité se trouve donc sous l'isolation. Elle est facile à entretenir et durable. Elle est souvent utilisée pour les toitures inaccessibles ou à forte protection. (Terrasse → Pare-vapeur → Etanchéité → Isolation)"@fr ;
+  rdfs:comment "The insulation is placed above the waterproofing layer, protected by gravel or slabs. The waterproofing is therefore under the insulation. It is easy to maintain and durable. It is often used for inaccessible roofs or those with heavy protection. (Deck → Vapor barrier → Waterproofing → Insulation)"@en ;
+  rdfs:label "inverted roof"@en ;
+  rdfs:label "toiture inversée"@fr ;
+.
+fro:InsulationLayer
+  rdfs:comment "Allows the flat roof to withstand the weather and temperature variations better. It also helps to protect the load-bearing structure of the house. Thermal and acoustic insulation."@en ;
+  rdfs:comment "Permet à la toiture-terrasse de mieux supporter les intempéries et les variations de températures. Il contribue aussi à protéger la structure porteuse de la maison. Isolation thermique et accoustique."@fr ;
+  rdfs:label "insulation"@en ;
+  rdfs:label "isolant"@fr ;
+  rdfs:label "isolation"@fr ;
+  rdfs:subClassOf bpo:Element ;
+.
+fro:Kiosk
+  rdf:type owl:Class ;
+  rdfs:comment "Edifice généralement de petite taille situé au dernier niveau d’un bâtiment, notamment sur la toiture terrasse, servant de local technique (machinerie d’ascenseur, moteurs de climatisation…)."@fr ;
+  rdfs:comment "Generally small building located on the top floor of a building, particularly on the roof terrace, used as a technical room (lift machinery, air conditioning motors, etc.)."@en ;
+  rdfs:label "aedicula"@en ;
+  rdfs:label "kiosk"@en ;
+  rdfs:label "édicule"@fr ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:POUR_HOT_BITUMEN
+  rdf:type fro:UpstandType ;
+  rdfs:label "coulage au bitume" ;
+.
+fro:ParapetCapping
+  rdf:type owl:Class ;
+  rdfs:label "couronnement de parapet"@fr ;
+  rdfs:label "parapet capping"@en ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:ProtectionLayer
+  rdfs:comment "Protection de l'ensemble de complexe d'étanchéité. Il désigne un type de finition qui implique l’application de matériaux lourds ou légers pour protéger la membrane d’étanchéité d'un toit terrasse."@fr ;
+  rdfs:comment "Protection of the waterproofing complex. A type of finishing that involves the application of heavy or light materials to protect the waterproofing membrane of a flat roof."@en ;
+  rdfs:label "protection"@en ;
+  rdfs:label "protection"@fr ;
+  rdfs:subClassOf bpo:Element ;
+.
+fro:ProtectionType
+  rdfs:comment "Values should be within 'bitumen membrane | gravel | glued tiles | wooden decking on block | tiled decking on block | concrete slab on block | vegetation'"@en ;
+  rdfs:subClassOf bpo:Attribute ;
+.
+fro:Skydome
+  rdf:type owl:Class ;
+  rdfs:comment "A glazed opening that has several uses. Firstly, it brings light into stairwells. It also allows smoke to escape and provides access to the flat roof."@en ;
+  rdfs:comment "Ouvrant vitré qui a plusieurs usages, il permet tout d’abord d’apporter de la lumière dans les cages d’escalier. Il permet aussi l’évacuation de la fumée et l’accès à la toiture terrasse."@fr ;
+  rdfs:label "fenêtre de toit"@fr ;
+  rdfs:label "lanterneau"@fr ;
+  rdfs:label "skydome"@en ;
+  rdfs:label "skylight"@en ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:THIN_HARD_PROTECTION
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Protection by application of reflective paint or UV protective resin. Easy to apply, but limited lifespan."@en ;
+  rdfs:comment "Protection par application de peinture réfléchissante ou résine de protection UV. Application simple mais durée de vie limitée."@fr ;
+  rdfs:label "paint"@en ;
+  rdfs:label "peinture"@fr ;
+  rdfs:label "resin"@en ;
+  rdfs:label "résine"@fr ;
+.
+fro:TILED_DECK_ON_BLOCK
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Protection lourde pour toits terrasses accessibles. Faclile à démonter. Similaire à la terrasse béton sur plots, mais plus esthétique."@fr ;
+  rdfs:label "terrasse carrelée sur plots"@fr ;
+  rdfs:label "tiled deck on block"@en ;
+.
+fro:TRAFFICABLE
+  rdf:type fro:Usage ;
+  rdfs:comment "A trafficable roof terrace can support heavy vehicle traffic. It has a highly resistant waterproofing and a robust finish (asphalt, reinforced concrete slabs, etc.)."@en ;
+  rdfs:comment "Un toit-terrasse circulable peut supporter une circulation de véhicules lourds. Elle bénéficie d'une étanchéité très résistante et d'une finition robuste (asphalte, dalles en béton armé, etc.)."@fr ;
+  rdfs:label "circulable"@fr ;
+  rdfs:label "trafficable"@en ;
+.
+fro:Upstand
+  rdf:type owl:Class ;
+  rdfs:comment "Part of a facade wall extending above a flat roof and sometimes acting as a balustrade. Sometimes the parapet is not an extension of a facade wall, in which case it is simply a masonry structure built around the edge of the flat roof."@en ;
+  rdfs:comment "Partie d’un mur de façade se prolongeant au-dessus d’une toiture terrasse et faisant parfois office de garde-corps. Parfois l’acrotère n’est pas le prolongement d’un mur de façade, il s’agit dans ce cas d’un simple ouvrage en maçonnerie construit à la périphérie de la toiture terrasse."@fr ;
+  rdfs:label "acrotère"@fr ;
+  rdfs:label "parapet"@en ;
+  rdfs:label "relevé d'étanchéité"@fr ;
+  rdfs:label "upstand"@en ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+  rdfs:subClassOf bpo:Element ;
+.
+fro:UpstandType
+  rdfs:comment "Used to model information on the process for upstand installation: Cold bonding | Heat welding | Pouring hot bitumen"@en ;
+  rdfs:comment "Utilisé pour modéliser le type d'installation du relevé d'étanchéité: Collage à froid | Soudure | Coulage au bitume"@fr ;
+  rdfs:subClassOf bpo:Attribute ;
+.
+fro:Usage
+  rdfs:comment "Describes how the flat roof is used. The type of materials used strongly depend on it.Values should be within accessible | inaccessible | trafficable | vegetated | combined"@en ;
+  rdfs:subClassOf bpo:Attribute ;
+.
+fro:VEGETATED
+  rdf:type fro:Usage ;
+  rdfs:comment "A green roof is composed of several layers: waterproofing, drainage, substrate, vegetation. A structural load-bearing must be considered."@en ;
+  rdfs:comment "Une toiture verte est composée de plusieurs couches : étanchéité, drainage, substrat, végétation. Une structure porteuse doit être envisagée."@fr ;
+  rdfs:label "toiture végétalisée"@fr ;
+  rdfs:label "vegetated roof"@en ;
+.
+fro:VEGETATION
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Protection végétalisée réalisée par superposition de couches (drainage, filtration, substrat, végétation) au-dessus de l’étanchéité. Offre une excellent isolation thermique et accoustique mais est complexe à mettre en oeuvre."@fr ;
+  rdfs:comment "Vegetated protection created by superimposing layers (drainage, filtration, substrate, vegetation) on top of the waterproofing. Provides excellent thermal and acoustic insulation, but is complex to install."@en ;
+  rdfs:label "vegetation"@en ;
+  rdfs:label "végétation"@fr ;
+.
+fro:VapourBarrierLayer
+  rdfs:comment "Permet d’éviter, que la vapeur d’eau stagne dans la dalle béton de l’immeuble et donc dans le plafond des appartements du dernier étage. Il s’agit d’une première étanchéité directement soudée sur la dalle béton. Elle évite ainsi la formation de champignons et de moisissures aux plafonds."@fr ;
+  rdfs:comment "Prevents water vapour from stagnating in the building's concrete slab and therefore in the ceilings of the top-floor flats. This is the first waterproofing layer welded directly onto the concrete slab. This prevents the formation of fungus and mould on the ceilings."@en ;
+  rdfs:label "pare-vapeur"@fr ;
+  rdfs:label "vapour barrier"@en ;
+  rdfs:subClassOf bpo:Element ;
+.
+fro:VentilationSleeve
+  rdf:type owl:Class ;
+  rdfs:label "manchon de ventilation"@fr ;
+  rdfs:label "ventilation sleeve"@en ;
+  rdfs:subClassOf fro:CriticalWaterPenetrationPoint ;
+.
+fro:WARM_ROOF
+  rdf:type fro:ConstructionType ;
+  rdfs:comment "A warm flat roof is formed by placing a layer of insulation over the top of the roof structure. Due to the insulation being over the top of the roof, the timber structure beneath is warm, which is why the term ‘Warm Roof’ is formed. "@en ;
+  rdfs:comment "Un toit plat chaud est formé en plaçant une couche d'isolation sur le dessus de la structure du toit. En raison de la présence de l'isolation sur le toit, la structure en bois située en dessous est chaude, d'où le terme de toit chaud."@fr ;
+  rdfs:label "toiture chaude"@fr ;
+  rdfs:label "warm roof"@en ;
+.
+fro:WOODEN_DECK_ON_BLOCK
+  rdf:type fro:ProtectionType ;
+  rdfs:comment "Protection lourde, pour toits terrasses accessibles. Similaire à la terrasse béton sur plots mais plus esthétique."@fr ;
+  rdfs:label "terrasse en bois sur plots"@fr ;
+  rdfs:label "wooden deck on block"@en ;
+.
+fro:WaterproofingComplex
+  rdfs:comment "A waterproofing complex for flat roofs is an assembly of different layers in a single product that can be laid, typically comprising layers of insulation, vapour barrier and a layer of waterproofing."@en ;
+  rdfs:comment "Un complexe d'étanchéité en toiture-terrasse est un assemblage de différentes couches en un seul produit pouvant être posé, et typiquement composée de couches d'isolants, pare-vapeur, et d'une couche d'étanchéité."@fr ;
+  rdfs:label "complexe d'étanchéité"@fr ;
+  rdfs:label "water proofing complex"@en ;
+  rdfs:subClassOf bpo:Assembly ;
+  rdfs:subClassOf bpo:Product ;
+.
+fro:WaterproofingLayer
+  rdfs:comment "Couche d'étanchéité. Ce sont des couches de matériaux permettant l'évacaution de l'eau et empêchant son infiltration par la toiture. Différents types de matériaux peuvent être utilisés, telles que les membranes bitumineuses."@fr ;
+  rdfs:comment "Waterproofing layer. These are layers of material that allow water to drain off and prevent it from seeping through the roof. Different types of material can be used, such as bituminous membranes."@en ;
+  rdfs:label "couche d'étanchéité"@fr ;
+  rdfs:label "water proofing layer"@en ;
+  rdfs:subClassOf bpo:Element ;
+.
+fro:installationProcess
+  rdfs:domain owl:ObjectProperty ;
+  rdfs:range fro:UpstandType ;
+  rdfs:subClassOf owl:ObjectProperty ;
+.
+fro:slope
+  rdf:type bpo:Attribute ;
+  rdfs:label "pente"@fr ;
+.

@@ -1,0 +1,113 @@
+from __future__ import annotations
+from pydantic import BaseModel
+from openai import OpenAI
+from typing import Any, Dict, List, Optional
+import json
+from math import ceil
+
+def fetch_structured_response(
+    client: OpenAI,
+    model_name: str,
+    messages: List[Dict[str, str]],
+    schema: type[BaseModel]
+) -> Dict[str, Any]:
+    """
+    Calls a model with structured output parsing.
+
+    Args:
+        client: OpenAI client instance.
+        model_name: The model identifier (e.g., "qwen3:8b").
+        messages: List of OpenAI-style chat messages.
+        schema: Pydantic model defining expected response structure.
+
+    Errors handled:
+        - model not found
+        - malformed response
+        - missing reasoning field
+    """  
+
+    try:
+        completion = client.beta.chat.completions.parse(
+            temperature=0,
+            model=model_name,
+            messages=messages,
+            response_format=schema,
+        )
+    except Exception as e:
+        raise RuntimeError(f"Model call failed: {e}") from e
+
+    msg = completion.choices[0].message
+
+    parsed_data = None
+    if msg.parsed:
+        # Convert Pydantic model to regular dict
+        parsed_data = msg.parsed.model_dump()
+
+    thinking = getattr(msg, "reasoning", None)
+
+    return {
+        "parsed": parsed_data,
+        "raw_json": msg.content,
+        "thinking": thinking
+    }
+
+def approximation_token_count( messages: List[Dict[str, str]] ) -> int:
+    """
+    Approximates the token count for a list of messages based on word count.
+    
+    This function estimates token count by:
+    1. Counting words in each message's content
+    2. Applying a 0.75 ratio to convert words to tokens
+    3. Rounding up to the nearest integer using ceiling function
+    
+    Args:
+        messages (List[Dict[str, Union[str, int]]]): List of message dictionaries
+            Each dictionary should contain a "content" key with string value
+            
+    Returns:
+        int: Approximated total token count across all messages
+        
+    Example:
+        >>> messages = [
+        ...     {"role": "system", "content": "You are a helpful assistant"},
+        ...     {"role": "user", "content": "Say 'hello' in Spanish"}
+        ... ]
+        >>> approximation_token_count(messages)
+        7
+        
+    Note:
+        This is an approximation and may not match actual tokenization
+        used by specific LLMs (e.g., GPT models use different tokenization)
+    """
+    
+    # Input validation
+    if not isinstance(messages, list):
+        raise TypeError("messages must be a list")
+
+    token_count=0
+
+    for i, msg in enumerate(messages):
+        # Validate each message is a dictionary
+        if not isinstance(msg, dict):
+            raise TypeError(f"messages[{i}] must be a dictionary")
+        
+        # Check if "content" key exists
+        if "content" not in msg:
+            continue  # Skip messages without content
+            
+        # Validate content is a string
+        content = msg["content"]
+        if not isinstance(content, str):
+            raise TypeError(f"messages[{i}]['content'] must be a string")
+        
+        # Handle empty content
+        if not content.strip():
+            continue
+            
+        # Calculate token count for this message
+        word_count = len(content.split(' '))
+        token_count += ceil(word_count * 0.75)
+
+    print("+"*30)
+    print(f"token_count: {token_count}")
+    return token_count

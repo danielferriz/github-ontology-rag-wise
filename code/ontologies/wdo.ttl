@@ -1,0 +1,130 @@
+# baseURI: https://nobatek.inef4.com/wdo
+# imports: http://datashapes.org/dash
+# imports: https://w3id.org/dot#
+
+@prefix : <https://nobatek.inef4.com/wdo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://nobatek.inef4.com/wdo>
+  rdf:type owl:Ontology ;
+  owl:imports <http://datashapes.org/dash> ;
+  owl:imports <https://w3id.org/dot#> ;
+  owl:versionInfo "Created with TopBraid Composer" ;
+.
+:CoatingDeterioration
+  rdf:type owl:Class ;
+  rdf:type sh:NodeShape ;
+  rdfs:comment "Humidity can cause paint to blister, wallpaper to peel, or wall coverings to detach."@en ;
+  rdfs:comment "L’humidité peut provoquer le cloquage de la peinture, le décollement du papier peint ou des revêtements muraux."@fr ;
+  rdfs:subClassOf :WaterIngress ;
+.
+:CoveringDefault
+  rdf:type owl:Class ;
+  rdfs:comment "Un défaut de couverture est typique des problèmes d'infiltration qui peuvent intervenir sur des toitures en pentes, et sur des toitures terrasses. Les dommages sur la couverture peuvent être de différentes caractéristiques."@fr ;
+  rdfs:label "default of covering"@en ;
+  rdfs:label "défaut de révêtements"@fr ;
+  rdfs:subClassOf <https://w3id.org/dot#Causation> ;
+.
+:Delamination
+  rdf:type owl:Class ;
+  rdfs:comment "Un décollement de relevé d'isolation en toiture-terrasse peut causer une infiltration en périphérie d'un complexe d'étanchéité. La pose d'un relevé sur un support humide, un défaut d'imprégnation, un défaut de soudure du revêtement, ou l'absence ou un défaut de protection en tête des relevés peut être à l'origine du décollement."@fr ;
+  rdfs:label "delamination"@en ;
+  rdfs:label "décollement"@fr ;
+  rdfs:subClassOf :CoveringDefault ;
+.
+:FlashingDefault
+  rdf:type owl:Class ;
+  rdf:type sh:NodeShape ;
+  rdfs:comment """Flashing is a protective element made of metal (lead, zinc, aluminium, etc.), mortar or waterproof material (such as bituminous tape), used to ensure a watertight seal between the roof covering and an adjacent vertical element such as a wall, chimney, dormer or acroterion. It is generally placed where two different surfaces meet, where there is a high risk of infiltration.
+The absence of flashing, or protection of the flashing head against run-off along the wall, or cracking of the flashing can cause seepage on tiled roofs."""@en ;
+  rdfs:comment """Le solin est un élément de protection en métal (plomb, zinc, aluminium…), en mortier, ou en matériau étanche (type bande bitumineuse), utilisé pour assurer l’étanchéité entre la couverture d’une toiture et un élément vertical adjacent comme un mur, une cheminée, une lucarne ou un acrotère. Il est généralement placé aux points de jonction entre deux surfaces de natures différentes, là où le risque d’infiltration est élevé.
+L'absence de solin, ou de tprotection de la tête de solin contre le ruissellement le long de la paroi, ou la fissuration du solin peuvent causer des infiltrations sur les toitures en tuiles."""@fr ;
+  rdfs:label "Defaults on flashing."@en ;
+  rdfs:label "Problématiques sur les solings."@fr ;
+  rdfs:subClassOf :RoofDefault ;
+.
+:HighHumidity
+  rdf:type owl:Class ;
+  rdfs:comment "Un niveau d'humidité anormalement élevé dans une pièce peut être le symptôme d'une infiltration d'eau, plus particulièrement dans les pièces confinées, qui ne sont ni ventilées, ni aérées. Ce niveau anormal peut être détecté par une odeur persistante de moisi ou par un test hygrométrique."@fr ;
+  rdfs:label "high level of humidity"@en ;
+  rdfs:label "niveau d'humidité élevé"@fr ;
+  rdfs:subClassOf :WaterIngress ;
+.
+:Moisture
+  rdf:type owl:Class ;
+  rdf:type sh:NodeShape ;
+  rdfs:comment "L'apparition de moisissure, de champignons ou de tâches verdâtres ou noires sur les surfaces humides peut être le symptôme d'une infiltration."@fr ;
+  rdfs:label "moisissure"@fr ;
+  rdfs:label "moisture"@en ;
+  rdfs:subClassOf :WaterIngress ;
+.
+:Overflow
+  rdf:type owl:Class ;
+  rdfs:comment "Dans les cas de terrasses-jardins, ils sont dus à un niveau de terre dépassant la hauteur des relevés. Cela arrive lorsqu'on surrestime le tassement futur de la terre."@fr ;
+  rdfs:label "débordement"@fr ;
+  rdfs:label "overflow"@en ;
+  rdfs:subClassOf :CoveringDefault ;
+.
+:RoofDefault
+  rdf:type owl:Class ;
+  rdfs:comment "Des problématiques de conception ou d'entretien de toitures peuvent être à l'origine de problématiques d'infiltrations par les parties hautes d'un bâtiment. Plus spécifique aux logements individuels."@fr ;
+  rdfs:comment "Problems with the design or maintenance of roofs can be the cause of infiltrations through the upper parts of a building. More specific to individual dwellings."@en ;
+  rdfs:label "defaults on roof"@en ;
+  rdfs:label "défaut sur toiture"@fr ;
+  rdfs:subClassOf <https://w3id.org/dot#Causation> ;
+.
+:Sliding
+  rdf:type owl:Class ;
+  rdfs:comment "Un glissement de relevé d'isolation en toiture-terrasse peut causer une infiltration en périphérie d'un complexe d'étanchéité. La pose d'un relevé sur un support humide, un défaut d'imprégnation, un défaut de soudure du revêtement, ou l'absence ou un défaut de protection en tête des relevés peut être à l'origine du glissement."@fr ;
+  rdfs:label "glissement"@fr ;
+  rdfs:label "sliding"@en ;
+  rdfs:subClassOf :CoveringDefault ;
+.
+:Stains
+  rdf:type owl:Class ;
+  rdfs:comment "Présence de taches sombres ou mouillées sur les murs, plafonds, ou sols."@fr ;
+  rdfs:label "humidity traces"@en ;
+  rdfs:label "stains"@en ;
+  rdfs:label "traces d'humidité"@fr ;
+  rdfs:label "tâches"@fr ;
+  rdfs:subClassOf :WaterIngress ;
+.
+:Tear
+  rdf:type owl:Class ;
+  rdfs:comment "Les déchirures proviennent d'une fissuration du support, de l'insuffisance ou absence de joints périphérique, ou d'effets thermique ou hygros entre les parties isolées et non isolées."@fr ;
+  rdfs:label "déchirement"@fr ;
+  rdfs:label "poinçonnement"@fr ;
+  rdfs:label "tear"@en ;
+  rdfs:subClassOf :CoveringDefault ;
+.
+:TilesFixation
+  rdf:type owl:Class ;
+  rdf:type sh:NodeShape ;
+  rdfs:comment "Défaut de fixation des tuiles en toiture, ou densité de fixation trop faible."@fr ;
+  rdfs:comment "Faulty tiles fixing, or lack of fixing."@en ;
+  rdfs:label "fixation des tuiles"@fr ;
+  rdfs:label "tiles fixing"@en ;
+  rdfs:subClassOf :RoofDefault ;
+.
+:WaterIngress
+  rdf:type owl:Class ;
+  rdfs:comment """Pénétration non intentionnelle d'eau à travers l'enveloppe d'un bâtiment (toiture, façade, murs, menuiseries, etc.), due à un défaut d'étanchéité, une dégradation des matériaux, une malfaçon ou un vieillissement.
+L'infiltration peut provoquer des dommages importants comme des dégradations structurelles, des moisissures, une perte d'isolation thermique ou des altérations esthétiques, et peut nécessiter des réparations coûteuses."""@fr ;
+  rdfs:label "infiltrations"@fr ;
+  rdfs:label "water infiltration"@en ;
+  rdfs:label "water ingress"@en ;
+  rdfs:subClassOf <https://w3id.org/dot#ClassifiedDamage> ;
+.
+:WindExposure
+  rdf:type owl:Class ;
+  rdf:type sh:NodeShape ;
+  rdfs:comment "Excessive exposure to the prevailing winds can lead to excess rain."@en ;
+  rdfs:comment "Une trop forte exposition aux vents dominants peut amener un excés de pluie."@fr ;
+  rdfs:label "exposition au vent"@fr ;
+  rdfs:label "wind exposure"@en ;
+  rdfs:subClassOf :RoofDefault ;
+.

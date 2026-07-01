@@ -1,0 +1,370 @@
+@prefix bot: <https://w3id.org/bot#> .
+@prefix brot: <https://wisib.de/ontologie/brot#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dot: <https://w3id.org/dot#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dot:ClassifiedDamage a owl:Class ;
+    rdfs:label "Classified Damage"@en,
+        "dommage classifié"@fr ;
+    rdfs:comment """A damage classification is used to denote the kind of damage. Subclasses of this class are defined in extensions 
+			  such as CDO (Concrete Damage Ontology), NSO (the Natural Stone Ontology), etc."""@en,
+        "Classification de dommage utilisée pour indiquer le type de dommage. Des sous-classes spécifiques sont définies dans des extensions comme CDO (béton) ou NSO (pierre naturelle)."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage ;
+    owl:disjointWith dot:UnclassifiedDamage .
+
+dot:Defect a owl:Class ;
+    rdfs:label "Defekt"@da,
+        "Defect"@en,
+        "défaut"@fr ;
+    rdfs:comment """Benyttes på ting der allerede er klassificeret som et dot:DamageArea, dot:DamagePattern eller dot:DamageElement.
+En Skade der ikke svækker den konstruktionsmæssige bæreevne, men som stadig har en indflydelse på holdbarheden, brugbarheden og / eller værdien."""@da,
+        """Should be used on nodes that are already classified as dot:DamageArea or dot:DamageElement.
+Damage that does not impair the structural integrity of the structure, but can still have influence on the durability, usability and / or value."""@en,
+        "À utiliser sur des entités déjà classées comme zone ou élément de dommage. Désigne un dommage qui n’altère pas l’intégrité structurelle, mais peut en affecter la durabilité, l’usage ou la valeur."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage ;
+    owl:disjointWith dot:StructuralDamage .
+
+dot:coveredByInspection a owl:ObjectProperty ;
+    rdfs:label "omfattet af inspektion"@da,
+        "covered by inspection"@en,
+        "couvert par l’inspection"@fr ;
+    schema1:domainIncludes bot:Element,
+        bot:Zone,
+        dot:Damage,
+        brot:BridgeElement,
+        brot:BridgeSpatialZone ;
+    rdfs:comment "Relation mellem et dokumenteret objekt (skade eller komponent / zone) og Inspektionen hvoraf objektet er omfattet."@da,
+        "Relationship between a documented object (damage or component / zone) and the Inspection in which the object has been covered."@en,
+        "Relation entre un objet documenté (dommage, composant ou zone) et l’inspection ou audit pendant laquelle il a été examiné."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Inspection ;
+    owl:propertyChainAxiom ( dot:coveredInDocumentation dot:documentationFromInspection ) .
+
+dot:descriptionContent a owl:DatatypeProperty ;
+    rdfs:label "beskrivelseskontekst"@da,
+        "description content"@en,
+        "contenu descriptif"@fr ;
+    rdfs:comment "Tekstbeskrivelse om en konstruktionsdel eller skade."@da,
+        "Textual content used for the Description of a Structure Element or Damage."@en,
+        "Contenu textuel utilisé pour décrire un élément de structure ou un dommage."@fr ;
+    rdfs:domain dot:Description ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:description .
+
+dot:filePath a owl:DatatypeProperty ;
+    rdfs:label "filsti"@da,
+        "file path"@en,
+        "chemin de fichier"@fr ;
+    rdfs:comment "Definerer en ekstern resources unikke sti i et filsystem."@da,
+        "Defines the unique location in a file system of an ExternalResource."@en,
+        "Définit l’emplacement unique d’une ressource externe dans un système de fichiers."@fr ;
+    rdfs:domain dot:ExternalResource ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range xsd:anyURI .
+
+dot:hasCausation a owl:ObjectProperty ;
+    rdfs:label "har Forårsagelse"@da,
+        "has Causation"@en,
+        "a pour cause"@fr ;
+    rdfs:comment "Relation mellem en Skade og dens Forårsagelse."@da,
+        "Relationship between a Damage and its Causation."@en,
+        "Relation entre un dommage et la cause qui l’a généré."@fr ;
+    rdfs:domain dot:Damage ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Causation .
+
+dot:hasDamageElement a owl:ObjectProperty ;
+    rdfs:label "har Skadeselement"@da,
+        "has DamageElement"@en,
+        "présente un élément de dommage"@fr ;
+    rdfs:comment "Definerer relationen mellem en påvirket bygningsdel eller konstruktion (fx bot:Element) og et Skadeselement."@da,
+        "Defines the relationship between an affected component or structure (e.g. bot:Element) and a DamageElement."@en,
+        "Définit la relation entre un composant ou une structure affecté(e) et un élément de dommage précis."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamageElement ;
+    rdfs:subPropertyOf dot:hasDamage ;
+    owl:propertyChainAxiom ( dot:hasDamageArea dot:aggregatesDamageElement ) .
+
+dot:hasInspector a owl:ObjectProperty ;
+    rdfs:label "har Inspektør"@da,
+        "has Inspector"@en,
+        "a pour inspecteur"@fr ;
+    rdfs:comment "Relation mellem en Inspektør og en Inspektion udført af denne person."@da,
+        "Relationship between an Inspector and the Inspection that has been performed by him."@en,
+        "Relation entre une inspection (audit) et l’inspecteur (auditeur) qui l’a réalisée."@fr ;
+    rdfs:domain dot:Inspection ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Inspector .
+
+dot:Causation a owl:Class ;
+    rdfs:label "Forårsagelse"@da,
+        "Causation"@en,
+        "cause"@fr ;
+    rdfs:comment """Repræsenterer skadens forårsagelse. 
+Bør specificeres af en domæne-specifik underklasse."""@da,
+        """Represents the causation of a damage.
+Should be extended with domain-specific subclasses."""@en,
+        "Représente la cause d’un dommage. Doit être étendue avec des sous-classes spécifiques au domaine."@fr ;
+    rdfs:isDefinedBy dot: .
+
+dot:Description a owl:Class ;
+    rdfs:label "Beskrivelse"@da,
+        "Description"@en,
+        "description"@fr ;
+    rdfs:comment "Kort tekstbeskrivelse om en Skade eller Konstruktionsdel. Typisk opretted af Inspektøren."@da,
+        "Short textual documentation about a Damage or Structure Element. Generally created by the inspecting person."@en,
+        "Documentation textuelle courte sur un dommage ou un élément de structure, généralement rédigée par l’inspecteur."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Documentation .
+
+dot:ExternalResource a owl:Class ;
+    rdfs:label "Ekstern Resource"@da,
+        "External Resource"@en,
+        "ressource externe"@fr ;
+    rdfs:comment "Dokument der gemmes i en seperat fil, refereret af en ekstern sti."@da,
+        "Document that is stored in a separate file, referenced by an external path."@en,
+        "Document stocké dans un fichier séparé et référencé par un chemin externe."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Documentation .
+
+dot:Inspector a owl:Class ;
+    rdfs:label "Inspektør"@da,
+        "Inspector"@en,
+        "inspecteur"@fr ;
+    rdfs:comment "En person der inspicerer konstruktioner (for skader) eller hvis opgave er at udføre inspektioner af konstruktioner."@da,
+        "A person who inspects constructions (for damages) or whose task it is to carry out inspections on constructions."@en,
+        "Personne chargée d’inspecter les constructions pour identifier les dommages ou de réaliser des inspections techniques."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf foaf:Person .
+
+dot:StructuralDamage a owl:Class ;
+    rdfs:label "Konstruktionsmæssig Skade"@da,
+        "Structural Damage"@en,
+        "dommage structurel"@fr ;
+    rdfs:comment """Benyttes på ting der allerede er klassificeret som et dot:DamageArea, dot:DamagePattern eller dot:DamageElement.
+En Skade der svækker den konstruktionsmæssige bæreevne."""@da,
+        """Should be used on nodes that are already classified as dot:DamageArea, dot:DamagePattern or dot:DamageElement.
+Damage that impairs the structural integrity of the structure."""@en,
+        "À utiliser pour des entités déjà classées comme zone, motif ou élément de dommage. Désigne un dommage qui altère l’intégrité structurelle de la construction."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage .
+
+dot:UnclassifiedDamage a owl:Class ;
+    rdfs:label "Unclassified Damage"@en,
+        "dommage non classifié"@fr ;
+    rdfs:comment """A dot:Damage instance that is not further classified with domain-specific classes (subclasses of dot:ClassifiedDamage). 
+This class can be used in cases where the damage classification is unknown."""@en,
+        "Instance de dommage non associée à une classe de dommage spécifique. Utilisée lorsque la classification du dommage est inconnue ou indéterminée."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage .
+
+dot:aggregatesDamagePattern a owl:ObjectProperty ;
+    rdfs:label "aggregerer Skademønster"@da,
+        "aggregates Damage Pattern"@en,
+        "agrège le motif de dommage"@fr ;
+    rdfs:comment "En relation mellem et Skadesområde og det eller de Skademønstre som dette udgøres af."@da,
+        "A relationship between an instance of DamageArea and its consisting DamagePattern instance."@en,
+        "Relation entre une instance de zone de dommage (DamageArea) et le motif de dommage (DamagePattern) qui la compose."@fr ;
+    rdfs:domain dot:DamageArea ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamagePattern .
+
+dot:coveredInDocumentation a owl:ObjectProperty ;
+    rdfs:label "omfattet af dokumentation"@da,
+        "covered by documentation"@en,
+        "documenté dans la documentation"@fr ;
+    schema1:domainIncludes bot:Element,
+        bot:Zone,
+        dot:Damage,
+        brot:BridgeElement,
+        brot:BridgeSpatialZone ;
+    rdfs:comment "Relation mellem en Dokumentation og det relevante dokumenterede eller inspicerede objekt (fx dot:DamageArea eller bot:Element). Bør kun benyttes for skadesrelevant dokumentation."@da,
+        "Relationship between a Documentation and the relevant documented or inspected object (e.g. dot:DamageArea or bot:Element). Should only be used for damage-relevant documentations."@en,
+        "Relation entre une documentation et l’objet documenté ou inspecté (par exemple une zone de dommage ou un élément). À utiliser uniquement pour les documentations liées aux dommages."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Documentation .
+
+dot:hasDamageArea a owl:ObjectProperty ;
+    rdfs:label "har Skadesområde"@da,
+        "has DamageArea"@en,
+        "présente une zone de dommage"@fr ;
+    rdfs:comment "Definerer relationen mellem en påvirket bygningsdel eller konstruktion (fx bot:Element) og et Skadesområde."@da,
+        "Defines the relationship between an affected component or structure (e.g. bot:Element) and a DamageArea."@en,
+        "Définit la relation entre un composant ou une structure affecté(e) et la zone de dommage correspondante."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamageArea ;
+    rdfs:subPropertyOf dot:hasDamage .
+
+dot:hasDocumentation a owl:ObjectProperty ;
+    rdfs:label "har dokumentation"@da,
+        "has documentation"@en,
+        "a pour documentation"@fr ;
+    rdfs:comment "Relation mellem en Inspektion den tilhørende Dokumentation."@da,
+        "Relationship between an Inspection and the corresponding Documentation"@en,
+        "Relation entre une inspection et la documentation qui en découle."@fr ;
+    rdfs:domain dot:Inspection ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Documentation ;
+    owl:inverseOf dot:documentationFromInspection .
+
+dot:adjacentDamageElement a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "tilstødende Skadeselement"@da,
+        "adjacent DamageElement"@en,
+        "élément de dommage adjacent"@fr ;
+    rdfs:comment "Definerer relationen mellem to Skadeselementer som er fysisk forbundet til hinanden."@da,
+        "Defines the relationship between two instances of DamageElement that are physically connected with each other."@en,
+        "Définit la relation entre deux instances de DamageElement physiquement connectées l’une à l’autre."@fr ;
+    rdfs:domain dot:DamageElement ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamageElement .
+
+dot:aggregatesDamageElement a owl:ObjectProperty ;
+    rdfs:label "aggregerer Skadeselement"@da,
+        "aggregates Damage Element"@en,
+        "agrège l’élément de dommage"@fr ;
+    rdfs:comment "En relation mellem et Skadeselement og det eller de Skadesområder som dette udgøres af."@da,
+        "A relationship between an instance of Damage Area and its consisting DamageElement instance."@en,
+        "Relation entre une instance de zone de dommage (DamageArea) et les éléments de dommage (DamageElement) qui la composent."@fr ;
+    rdfs:domain dot:DamageArea ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamageElement ;
+    owl:propertyChainAxiom ( dot:aggregatesDamageElement dot:adjacentDamageElement ),
+        ( dot:aggregatesDamagePattern dot:groupsDamageElement ) .
+
+dot:documentationFromInspection a owl:ObjectProperty ;
+    rdfs:label "dokumentation fra inspektion"@da,
+        "documentation from inspection"@en,
+        "documentation issue de l’inspection"@fr ;
+    rdfs:comment "Relation mellem en Dokumentation og Inspektionen som Dokumentationen refererer til. Omvendt objektegenskab af dot:hasDocumentation."@da,
+        "Relationship between a Documentation and the Inspection to which the Documentation refers. Inverse object property of dot:hasDocumentation."@en,
+        "Relation entre une documentation et l’inspection à laquelle elle se rapporte. Propriété inverse de hasDocumentation."@fr ;
+    rdfs:isDefinedBy dot: ;
+    owl:inverseOf dot:hasDocumentation .
+
+dot:groupsDamageElement a owl:ObjectProperty ;
+    rdfs:label "grupperer Skadeelement"@da,
+        "groups Damage Elements"@en,
+        "regroupe les éléments de dommage"@fr ;
+    rdfs:comment "Grupperer Skadeelementer som er fysisk forbundet i et Skademønster."@da,
+        "Groups instances of DamageElement that are physically connected in a DamagePattern."@en,
+        "Regroupe les instances de DamageElement physiquement connectées au sein d’un motif de dommage (DamagePattern)."@fr ;
+    rdfs:domain dot:DamagePattern ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:DamageElement ;
+    owl:propertyChainAxiom ( dot:groupsDamageElement dot:adjacentDamageElement ) .
+
+dot:hasDamage a owl:ObjectProperty ;
+    rdfs:label "har Skade"@da,
+        "has Damage"@en,
+        "présente un dommage"@fr ;
+    schema1:domainIncludes bot:Element,
+        bot:Zone,
+        brot:BridgeElement,
+        brot:BridgeSpatialZone ;
+    rdfs:comment "Definerer relationen mellem en påvirket bygningsdel eller konstruktion (fx bot:Element) og en Skade."@da,
+        "Defines the relationship between an affected component or structure (e.g. bot:Element) and a Damage."@en,
+        "Définit la relation entre un composant ou une structure affecté(e) et un dommage associé."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:range dot:Damage .
+
+dot:DamageArea a owl:Class ;
+    rdfs:label "Skadesområde"@da,
+        "Damage Area"@en,
+        "zone de dommage"@fr ;
+    rdfs:comment "Område i et objekt hvor der er en beskadigelse. Beskriver en samling af et eller flere Skadeselementer eller Skadesmønstre. Kan tilknyttes simplificeret geometri."@da,
+        "Area in a component where damage is located. Holds collection of multiple DamageElements or DamagePatterns. Used to be attached with simplified geometry."@en,
+        "Zone d’un composant où un dommage est localisé, regroupant plusieurs éléments ou motifs de dommage."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage ;
+    owl:disjointWith dot:DamageElement,
+        dot:DamagePattern .
+
+dot:Inspection a owl:Class ;
+    rdfs:label "Inspektion"@da,
+        "Inspection"@en,
+        "inspection"@fr ;
+    rdfs:comment """Omhyggelig undersøgelse eller granskning hvori en eksisterende konstruktion eller en del ad denne inspiceres og detekterede beskadigelser registreres.
+Inspektioner bør udføres regelmæssigt."""@da,
+        """Careful examination or scrutiny in which an existing construction or a part of it is inspected and detected damages are recorded.
+Should be repeated at regular time intervals."""@en,
+        "Examen attentif d’une construction ou d’une partie de celle-ci, au cours duquel les dommages sont identifiés et consignés. Doit être effectuée à intervalles réguliers."@fr ;
+    rdfs:isDefinedBy dot: .
+
+dot:DamagePattern a owl:Class ;
+    rdfs:label "Skadesmønster"@da,
+        "Damage Pattern"@en,
+        "motif de dommage"@fr ;
+    rdfs:comment "Definerer en gruppe af assosierede eller fysisk forbundne Skadesområder. Benyttes til at gruppere Skadesområder."@da,
+        "Defines a group of associated or physically connected instances of DamageElement. Used as class for grouping inside an instance of DamageArea."@en,
+        "Définit un groupe d’instances de DamageElement associées ou physiquement connectées. Utilisé pour le regroupement d’éléments au sein d’une zone de dommage (DamageArea)."@fr ;
+    rdfs:isDefinedBy dot: .
+
+dot:Documentation a owl:Class ;
+    rdfs:label "Skadesdokumentation"@da,
+        "Damage Documentation"@en,
+        "documentation de dommage"@fr ;
+    rdfs:comment "Materiale eller data der tilvejebringer information eller bevis om konstruktionen og dens bestanddele eller som fungerer som journal. Bør kun benyttes for skadesrelateret dokumentation."@da,
+        "Material or data that provides information or evidence about the structure and its components or that serves as a record. Should only be used for damage-related documentation."@en,
+        "Ensemble de matériaux ou données fournissant des informations ou preuves sur la structure et ses composants. À utiliser uniquement pour les documentations relatives aux dommages."@fr ;
+    rdfs:isDefinedBy dot: .
+
+dot:DamageElement a owl:Class ;
+    rdfs:label "Skadeselement"@da,
+        "Damage Element"@en,
+        "élément de dommage"@fr ;
+    rdfs:comment "En skade som er modelleret på et detaljeret niveau og hører sammen med andre tilstødende Skadeselementer i et større Skadesområde eller Skadesmønster."@da,
+        "Damage that is modeled on a very detailed level and belongs with other adjacent Damage Element instances to a broader damage area or damage pattern"@en,
+        "Dommage modélisé à un niveau de détail fin, appartenant à une zone ou un motif de dommage plus large."@fr ;
+    rdfs:isDefinedBy dot: ;
+    rdfs:subClassOf dot:Damage ;
+    owl:disjointWith dot:DamagePattern .
+
+dot:Damage a owl:Class ;
+    rdfs:label "Skade"@da,
+        "Damage"@en,
+        "dommage"@fr ;
+    rdfs:comment """En Skade er en beskadigelse af en konstruktion, der resulterer i forringelse eller tab af funktion, nyttighed eller værdi.
+I stedet for at benytte dot:Damage anbefales det at bruge en af underklasserne (enten dot:DamageArea eller dot:DamageElement)."""@da,
+        """Damage is the harm to a structure resulting in impairment or loss of function, usefulness or value.
+Instead of using dot:Damage, it is recommended to use one subclass of dot:Damage for respectively the damage topology (either dot:DamageArea or dot:DamageElement), the 
+potential structural impact (either dot:StructuralDamage or dot:Defect) and the damage classification (either dot:UnclassifiedDamage or subclasses of dot:ClassifiedDamage)."""@en,
+        "Dommage subi par une structure, entraînant une perte ou une altération de fonction, d’utilité ou de valeur."@fr ;
+    rdfs:isDefinedBy dot: .
+
+dot: a voaf:Vocabulary,
+        owl:Ontology ;
+    dcterms:contributor [ a foaf:Person ;
+            foaf:name "Mads Holten Rasmussen" ] ;
+    dcterms:creator [ a foaf:Person ;
+            foaf:name "Al-Hakam Hamdan" ],
+        <https://www.researchgate.net/profile/Mathias_Bonduel> ;
+    dcterms:description "Ontology that defines the topology of damages in constructions."@en ;
+    dcterms:issued "2018-10-12"^^xsd:date ;
+    dcterms:license "https://creativecommons.org/licenses/by/1.0" ;
+    dcterms:modified "2019-02-17"^^xsd:date ;
+    dcterms:title "Damage Topology Ontology"@en ;
+    vann:example "https://madsholten.github.io/sparql-visualizer/?file=https://raw.githubusercontent.com/Alhakam/dot/master/ABox-Examples/dot-demo.json"^^xsd:anyURI,
+        "https://raw.githubusercontent.com/Alhakam/dot/master/ABox-Examples/dotSampleData_pt1.ttl"^^xsd:anyURI,
+        "https://raw.githubusercontent.com/Alhakam/dot/master/ABox-Examples/dotSampleData_pt2.ttl"^^xsd:anyURI ;
+    vann:preferredNamespacePrefix "dot" ;
+    vann:preferredNamespaceUri "https://w3id.org/dot#" ;
+    rdfs:comment """- Version 0.8: 
+* completed ontology metadata wrt LOV
+* added classes dot:ClassifiedDamage and dot:UnclassifiedDamage (subclasses of dot:Damage)
+* made dot:StructuralDamage and dot:Defect subclasses of dot:Damage
+"""@en ;
+    owl:versionIRI <https://w3id.org/dot/0.8> ;
+    owl:versionInfo "0.8" .
+

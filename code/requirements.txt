@@ -1,0 +1,22 @@
+neo4j == 6.0.3
+openai == 2.9.0
+pydantic == 2.12.5
+ollama == 0.6.1
+pandas == 2.3.3
+openpyxl == 3.1.5
+PyYAML == 6.0.3
+rdflib == 7.5.0
+neo4j == 6.0.3
+PyPDF2 == 3.0.1
+datasets == 4.1.1
+langchain-text-splitters == 0.3.11
+langchain-community == 0.3.29
+transformers == 4.50.0
+sentence-transformers == 5.1.1
+torch
+torchvision
+torchaudio
+sentencepiece
+accelerate>=0.26.0
+tqdm==4.67.1
+psycopg2==2.9.11

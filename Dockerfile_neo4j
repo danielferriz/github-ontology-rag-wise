@@ -1,0 +1,12 @@
+FROM neo4j:5.26.0-community
+
+RUN  apt-get update \
+&&   apt-get upgrade -y \
+&&   apt-get install curl -y
+
+
+COPY neo4j/databuilder /databuilder
+
+RUN chmod +x /databuilder/docker-entrypoint-init.sh
+
+ENTRYPOINT ["/databuilder/docker-entrypoint-init.sh"]

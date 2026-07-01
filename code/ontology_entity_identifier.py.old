@@ -1,0 +1,222 @@
+from __future__ import annotations
+from pydantic import BaseModel
+from openai import OpenAI
+from typing import Any, Dict, List, Optional
+import json
+
+from ollama_handler import fetch_structured_response
+
+
+# -------------------------
+# Data Models
+# -------------------------
+
+class KnownEntitiesList(BaseModel):
+    entities: List[str]
+
+
+# -------------------------
+# Helper Functions
+# -------------------------
+
+def create_client(base_url: str, api_key: str) -> OpenAI:
+    """Initialize the OpenAI client."""
+    return OpenAI(base_url=base_url, api_key=api_key)
+
+
+def process_input_string(input_string:str=None) -> str:
+    """
+    Takes a string as input, and validates it.
+    
+    Args:
+        input_string: The input to process
+        
+    Returns:
+        str or None: Clean string
+    """
+    try:
+        # Validate that input is a string type with non-empty value
+        if not isinstance(input_string, str):
+            return None
+            
+        if not input_string.strip():
+            return None
+            
+        
+        return input_string.strip()
+        
+    except Exception as e:
+        # Handle any unexpected errors
+        print(f"Error processing input string: {e}")
+        return None
+
+
+
+def ollama_ontology_indentify(input_query: Dict[str, Any] = None, config: Dict[str, Any] = None) -> Optional[Dict[str, Any]]:
+    """
+    Analyze a task string using Ollama API and return structured data.
+    
+    This function processes an input string through a structured analysis pipeline,
+    validates inputs, creates an Ollama client, and fetches structured response
+    using the configured model and system prompt.
+    
+    Args:
+        input_query (Dict[str, Any]: The input string to analyze, containing:
+            - text: Text to be analyzed
+            - ontology: Definition of what the ontology studies
+        config (Dict[str, Any], optional): Configuration dictionary containing:
+            - base_url (str): The Ollama API base URL
+            - api_key (str): The API key for authentication
+            - model_name (str): The model name to use for analysis
+            
+    Returns:
+        Dict[str, Any] or None: Structured analysis result if successful, None otherwise
+        
+    Raises:
+        RuntimeError: When input validation fails or configuration is missing
+        Exception: When Ollama API calls fail
+        
+    Example:
+        >>> input = {
+        ...     "text": "Ceiling humidity Apt 123",
+        ...     "ontology": "The Damage Topology Ontology (DOT) allows the definition of damage representations and their relations with other damages and affected construction components"
+        ... }
+        >>> config = {
+        ...     "base_url": "http://localhost:11434",
+        ...     "api_key": "your-api-key",
+        ...     "model_name": "llama3"
+        ... }
+        >>> result = ollama_task_analyzer("Elévation plancher haut RDC", config)
+    """
+    
+    # Validate input
+    if not isinstance(input_query, dict):
+        raise RuntimeError(f"Invalid input. Expected dict, got {type(input_query).__name__}") from None
+    
+    if not input_query:
+        raise RuntimeError("Input dictionary cannot be empty") from None
+    
+    # Check required configuration keys
+    required_keys = ["text", "ontology"]
+    missing_keys = [key for key in required_keys if key not in input_query]
+    if missing_keys:
+        raise RuntimeError(f"Missing required configuration keys: {missing_keys}") from None
+    for k in required_keys:
+        st = process_input_string(input_query[k])
+        if st is None or not st:
+            raise RuntimeError(f"Empty input key: {k}") from None
+    
+    # Validate config
+    if not isinstance(config, dict):
+        raise RuntimeError(f"Invalid config type. Expected dict, got {type(config).__name__}") from None
+    
+    if not config:
+        raise RuntimeError("Configuration dictionary cannot be empty") from None
+    
+    # Check required configuration keys
+    required_keys = ["base_url", "api_key", "model_name"]
+    missing_keys = [key for key in required_keys if key not in config]
+    if missing_keys:
+        raise RuntimeError(f"Missing required configuration keys: {missing_keys}") from None
+    
+    # Create Ollama client
+    try:
+        client = create_client(
+            base_url=config["base_url"],
+            api_key=config["api_key"]
+        )
+    except Exception as e:
+        raise RuntimeError(f"Failed to create Ollama client: {str(e)}") from e
+
+    # System prompt
+    system_prompt = """ You are an entity extraction assistant.
+
+    Input:
+    - Text: A string from a construction site report.
+    - Ontology: A formal description of an ontology, including its classes, relationships, and definitions.
+
+    Task:
+    - Identify all named entities in the text that can be categorized under the ontology.
+    - Only return the entity names exactly as they appear in the text.
+    - Do NOT classify, explain, justify, interpret, or generate additional text outside the required output.
+    - Each entity must correspond to one of the ontology-relevant concepts, such as:
+      - Damages (e.g., cracks, humidity, corrosion)
+      - Damage areas or components (e.g., ceiling, wall, Apt 123)
+
+    Output Format (strict):
+    - You MUST output a single JSON object with the following structure:
+
+    {
+      "entities": [ ... ]
+    }
+
+    - The value of `"entities"` must be a JSON array of strings.
+    - Each string must be an entity extracted from the input text.
+    - If no entities are found, return:
+
+    {
+      "entities": []
+    }
+
+    Restrictions:
+    - Do not output anything before or after the JSON.
+    - Do not include explanations, reasoning, or ontology class names.
+    - Do not alter, correct, or reinterpret the text; use the exact text spans.
+
+    Example Input:
+    Text: "Ceiling humidity Apt 123"
+    Ontology: "The Damage Topology Ontology (DOT) allows the definition of damage representations and their relations with other damages and affected construction components. Damage representations can be modeled either as damaged areas (dot:DamageArea) or elementary damage elements (dot:DamageElement). dot:DamageElement instances should be aggregated in dot:DamageArea. A division between structural and non-structural damage is made using dot:StructuralDamage or dot:Defect."
+
+    Example Output (strict):
+    {
+      "entities": ["humidity", "Ceiling", "Apt 123"]
+    }
+
+    Example Input:
+    Text: "Ceiling humidity Apt 123"
+    Ontology: "The Building Topology Ontology (BOT) is a minimal ontology for describing the core topological concepts of a building. Zones are defined as a part of the physical world or a virtual world that is inherently both located in this world and has a 3D spatial extent. 
+
+    Site: An area containing one or more buildings;
+    Building: An independent unit of the built environment with a characteristic spatial structure;
+    Storey: A level part of a building;
+    Space: A limited three-dimensional extent defined physically or notionally."
+
+    Example Output (strict):
+    {
+      "entities": ["Ceiling", "Apt 123"]
+    }
+
+     """
+
+    user_prompt = f"""
+    Text: "{input_query["text"]}"
+    Ontology: "{input_query["ontology"]}"
+    """
+    # Prepare messages
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt}
+    ]
+    
+    # Get model name from config
+    model_name = config["model_name"]
+    
+    # Fetch structured response
+    try:
+        result = fetch_structured_response(
+            client=client,
+            model_name=model_name,
+            messages=messages,
+            schema=KnownEntitiesList
+        )
+        return result
+        
+    except Exception as e:
+        error_msg = {
+            "error": str(e),
+            "input_string": input_string,
+            "model_name": model_name
+        }
+        print(json.dumps(error_msg, indent=4))
+        return None
+
