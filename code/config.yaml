@@ -30,8 +30,8 @@ db_port: "5432"
 llm_embedding_vector_len: 768
 k_most_similar: 5
 unstructured_pdf_path: "/code/unstructured/pdf"
-unstructured_xlsx_file: "/code/unstructured/xlsx/preliminarManualMerge_5.xlsx"
-unstructured_xlsx_file_sinistres: "/code/unstructured/xlsx/new_sinistres.xlsx"
+unstructured_xlsx_file: "/code/unstructured/xlsx/Anonymized_Reports.xlsx"
+unstructured_xlsx_file_sinistres: "/code/unstructured/xlsx/Anonymized_Sinistres.xlsx"
 ## Camembert
 bert_original_model_name: "camembert-base"
 bert_input_corpus: "/corpus"

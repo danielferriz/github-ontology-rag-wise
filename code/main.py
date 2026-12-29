@@ -98,8 +98,6 @@ def main():
 		  headers={'x-some-header': 'some-value'}
 		)
 
-		#test(client) # <-- from dummy
-
 	except Exception as ex:
 		logger.critical(ex)
 		return

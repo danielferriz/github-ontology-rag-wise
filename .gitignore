@@ -1,0 +1,12 @@
+.env
+neo4j/
+ollama/
+postgresql/pgdata/
+
+code/__pycache__/
+code/checkpoints/
+code/hf_cache/
+code/output/
+code/unstructured/pdf
+
+code/databuilder.log
