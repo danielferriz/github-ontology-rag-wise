@@ -7,6 +7,15 @@ code/__pycache__/
 code/checkpoints/
 code/hf_cache/
 code/output/
-code/unstructured/pdf
-
+code/unstructured/pdf/
 code/databuilder.log
+
+postgresql/.DS_Store
+
+.DS_Store
+
+code/.DS_Store
+code/ontologies/.DS_Store
+code/unstructured/.DS_Store
+code/unstructured/xlsx/.DS_Store
+code/unstructured/pdf/.DS_Store

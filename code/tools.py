@@ -152,13 +152,9 @@ def xlsx_to_dict(file_path:str):
 	return data_dict
 
 def unify_chantier_name(chantier:str=None)->str:
-	if chantier is None or not isinstance(chantier, str) or not chantier.strip():
-		return 'Default'
-	chantier=chantier.upper().strip()
-	default_values=["RIVADOUR", "MARINADOUR", "BASOA"]
-	for val in default_values:
-		if val in chantier:
-			return val
+	"""
+	Modified version of funtion. Original contained private information
+	"""
 	return chantier
 
 def string_cleaner(text:str=None)->str:

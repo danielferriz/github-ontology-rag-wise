@@ -66,8 +66,8 @@ def get_lots_with_retards():
 @wrap_try_catch()
 def search_cct_by_1st_page(chantier, lot):
 	matching_files = []
-	if chantier.strip().upper() not in ['MARINADOUR','BASOA']:
-		logger.warning('Can only read CCTP files from MARINADOUR and/or BASOA')
+	if False: # Modified condition, where originally only certain data was used # if chantier.strip().upper() not in ['']:
+		logger.warning("Can only read CCTP files from ['']")
 		return None
 	normalized_search=normalize_text(lot)
 	pdf_files = list_all_pdf_files(config.unstructured_pdf_path)
